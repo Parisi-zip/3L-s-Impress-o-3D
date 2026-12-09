@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF8F5">
+  <meta name="description" content="Impressão 3D de alta precisão para protótipos, peças funcionais e decoração personalizada. Solicite um orçamento com a 3L’s Impressão 3D.">
+  <title>3L’s Impressão 3D | Impressão 3D de alta precisão</title>
+  <link rel="icon" href="assets/logoclaro.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Ir para o conteúdo</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#inicio"><img src="assets/logoclaro.jpg" width="46" height="46" alt=""><span>3L’s Impressão 3D</span></a>
+      <nav class="desktop-nav" aria-label="Navegação principal">
+        <a href="#inicio" aria-current="location">Início</a>
+        <a href="#tecnologias">Tecnologias</a>
+        <a href="#portfolio">Portfólio</a>
+        <a href="#materiais">Materiais</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a class="button button-outline header-cta" href="#contato">Falar Conosco</a>
+      <button class="icon-button menu-toggle" type="button" aria-label="Abrir menu" aria-controls="mobile-menu" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </header>
+  <dialog class="drawer" id="mobile-menu" aria-labelledby="drawer-title">
+    <div class="drawer-inner">
+      <div class="drawer-top">
+        <strong id="drawer-title">3L’s Impressão 3D</strong>
+        <button class="icon-button drawer-close" type="button" aria-label="Fechar menu" autofocus><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+      <nav aria-label="Navegação móvel">
+        <a href="#inicio">Início</a>
+        <a href="#tecnologias">Tecnologias</a>
+        <a href="#portfolio">Portfólio</a>
+        <a href="#materiais">Materiais</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a class="button button-primary" href="#contato">Solicitar Orçamento <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+    </div>
+  </dialog>
+
+  <main id="main">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-stage">
+        <div class="shell hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow">Impressão 3D de alta precisão</p>
+            <h1 id="hero-title">Sua ideia ganha forma <span>em cada camada</span></h1>
+            <p class="hero-description">Transformamos projetos complexos em realidade tangível. Prototipagem rápida, peças funcionais e peças decorativas personalizadas com acabamento industrial de alta fidelidade.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#contato">Solicitar Orçamento <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+              <a class="button button-ghost" href="#portfolio"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.8a.7.7 0 0 0-1 .6v13.2a.7.7 0 0 0 1 .6l11-6.6a.7.7 0 0 0 0-1.2Z"/></svg> Ver Portfólio</a>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-media" aria-hidden="true">
+              <div class="hero-poster"></div>
+              <canvas class="hero-canvas" width="360" height="640" data-frames="300"></canvas>
+              <video class="hero-mobile-video" data-src="assets/video_1.mp4" autoplay loop muted playsinline preload="none" disablepictureinpicture></video>
+            </div>
+          </div>
+          <ul class="hero-benefits" aria-label="Diferenciais">
+            <li>Resolução Sub-milimétrica</li>
+            <li>Materiais Avançados</li>
+            <li>Entrega para todo o Brasil</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section technologies" id="tecnologias" aria-labelledby="tech-title">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow">Tecnologias</p>
+          <h2 id="tech-title">Precisão em cada detalhe.</h2>
+          <p>Escolhemos o processo de impressão e acabamento de acordo com a função da sua peça.</p>
+        </div>
+        <div class="tech-grid">
+          <article class="tech-card">
+            <div class="tech-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Zm9 9-9 5-9-5m18 4-9 5-9-5"/></svg></div>
+            <h3>FDM de alta precisão</h3>
+            <p>Prototipagem e peças funcionais em filamento, com escolha de material conforme o encaixe, a rigidez e o uso da peça.</p>
+          </article>
+          <article class="tech-card">
+            <div class="tech-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3 4.1-6 7.1-6 10.5a6 6 0 0 0 12 0C18 10.1 15 7.1 12 3Z"/><path d="M9 14a3 3 0 0 0 3 3m7-12v4m-2-2h4"/></svg></div>
+            <h3>SLA / Resina 8K</h3>
+            <p>Impressão em resina para miniaturas, detalhes finos e geometrias que pedem uma superfície mais lisa.</p>
+          </article>
+          <article class="tech-card">
+            <div class="tech-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/></svg></div>
+            <h3>Acabamento industrial</h3>
+            <p>Pós-processamento com remoção de suportes e acabamento de superfície conforme a geometria e o resultado desejado.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section portfolio" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="shell">
+        <div class="section-heading portfolio-heading">
+          <div>
+            <p class="eyebrow">Portfólio</p>
+            <h2 id="portfolio-title">Veja o que pode ganhar forma.</h2>
+          </div>
+          <p>Exemplos ilustrativos de impressão 3D, de maquetes e componentes mecânicos a peças decorativas.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filtrar por categoria">
+          <button type="button" aria-pressed="true" data-filter="todos">Todos</button>
+          <button type="button" aria-pressed="false" data-filter="prototipagem">Prototipagem</button>
+          <button type="button" aria-pressed="false" data-filter="funcionais">Peças Funcionais</button>
+          <button type="button" aria-pressed="false" data-filter="decorativos">Decorativos</button>
+        </div>
+        <p class="visually-hidden" id="gallery-status" role="status"></p>
+        <div class="gallery">
+          <!-- As imagens de demonstração são recortes de layout.jpeg. Cada projeto pode receber uma imagem própria. -->
+          <figure class="project project-sculpture" data-category="decorativos">
+            <div class="project-image" aria-hidden="true"></div>
+            <figcaption>
+              <span>Decorativos</span>
+              <h3>Escultura orgânica</h3>
+              <p>Volume espiralado em acabamento cobre</p>
+            </figcaption>
+          </figure>
+          <figure class="project project-model" data-category="prototipagem">
+            <div class="project-image" aria-hidden="true"></div>
+            <figcaption>
+              <span>Prototipagem</span>
+              <h3>Maquete estrutural</h3>
+              <p>Estudo de geometria e proporção</p>
+            </figcaption>
+          </figure>
+          <figure class="project project-gear" data-category="funcionais">
+            <div class="project-image" aria-hidden="true"></div>
+            <figcaption>
+              <span>Peças Funcionais</span>
+              <h3>Engrenagem</h3>
+              <p>Geometria mecânica e encaixe</p>
+            </figcaption>
+          </figure>
+          <figure class="project project-vase" data-category="decorativos">
+            <div class="project-image" aria-hidden="true"></div>
+            <figcaption>
+              <span>Decorativos</span>
+              <h3>Vaso vazado</h3>
+              <p>Superfície com padrão orgânico</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section materials" id="materiais" aria-labelledby="materials-title">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow">Materiais</p>
+          <h2 id="materials-title">O material certo para cada uso.</h2>
+          <p>Compare acabamentos e aplicações. A resistência varia conforme o material, a geometria e os parâmetros de impressão.</p>
+        </div>
+        <div class="materials-box">
+          <div class="material-tabs" role="tablist" aria-label="Materiais disponíveis" aria-orientation="horizontal"></div>
+          <div class="material-panel" id="material-panel" role="tabpanel" tabindex="0">
+            <div>
+              <h3 id="material-name">PLA Premium</h3>
+              <p id="material-description">Boa definição visual para protótipos e decoração. Indicado para uso interno e cargas leves.</p>
+              <div class="material-uses" id="material-uses"></div>
+            </div>
+            <dl class="material-specs" id="material-specs"></dl>
+          </div>
+          <noscript><p class="no-script">Também trabalhamos com PETG, ABS Técnico, Resina de Engenharia e Filamentos Especiais / Metálicos.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process" id="processo" aria-labelledby="process-title">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow">Como funciona</p>
+          <h2 id="process-title">Do arquivo à peça pronta.</h2>
+        </div>
+        <ol class="process-grid">
+          <li><span class="step-number" aria-hidden="true">1</span><h3>Envio do arquivo</h3><p>Compartilhe seu modelo em STL, OBJ ou STEP e conte como a peça será usada.</p></li>
+          <li><span class="step-number" aria-hidden="true">2</span><h3>Análise técnica e orçamento</h3><p>Avaliamos dimensões, material e acabamento para definir o orçamento.</p></li>
+          <li><span class="step-number" aria-hidden="true">3</span><h3>Impressão e controle de qualidade</h3><p>Produzimos a peça e conferimos os detalhes combinados.</p></li>
+          <li><span class="step-number" aria-hidden="true">4</span><h3>Envio seguro</h3><p>Embalamos a peça para entrega em todo o Brasil.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section contact" id="contato" aria-labelledby="contact-title">
+      <div class="shell contact-layout">
+        <div class="section-heading">
+          <p class="eyebrow">Contato e orçamento</p>
+          <h2 id="contact-title">Vamos dar forma ao seu projeto?</h2>
+          <p>Conte o que você precisa, como a peça será usada e quais dimensões tem em mente. Você pode levar o pedido pronto para o nosso Instagram.</p>
+          <a class="button button-outline contact-social" href="https://www.instagram.com/3lspersonalizado/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg> Falar pelo Instagram</a>
+        </div>
+        <form class="quote-form" id="quote-form">
+          <div class="form-fields">
+            <label class="field">Nome <input name="name" autocomplete="name" placeholder="Seu nome" maxlength="100" required></label>
+            <label class="field">WhatsApp ou e-mail <input name="contact" placeholder="Seu melhor contato" maxlength="150" required></label>
+            <label class="field field-full">Tipo de projeto
+              <select name="project" required>
+                <option value="" selected disabled>Selecione o tipo de projeto</option>
+                <option>Prototipagem</option><option>Peça funcional</option><option>Peça decorativa</option><option>Outro</option>
+              </select>
+            </label>
+            <div class="field field-full">
+              <span>Arquivo 3D <span class="optional">(opcional)</span></span>
+              <label class="file-field">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-4 4 4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+                <span><strong>Selecionar arquivo</strong><span id="file-name">STL ou OBJ</span></span>
+                <input type="file" name="model" accept=".stl,.obj" aria-label="Selecionar arquivo 3D" aria-describedby="upload-help file-error">
+              </label>
+              <button class="file-clear" id="remove-file" type="button" hidden>Remover arquivo</button>
+              <small id="upload-help">Seleção simulada. Só o nome do arquivo entra na mensagem.</small>
+              <small class="field-error" id="file-error" role="status"></small>
+            </div>
+            <label class="field field-full">Mensagem
+              <textarea name="message" rows="4" maxlength="1500" placeholder="Descreva sua ideia, as dimensões e a quantidade." required></textarea>
+            </label>
+          </div>
+          <button class="button button-primary form-submit" type="submit" disabled>Preparar orçamento <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+          <noscript><p>Ative o JavaScript para preparar a mensagem ou fale conosco pelo Instagram.</p></noscript>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="quote-dialog" id="quote-dialog" aria-labelledby="quote-title">
+    <div class="quote-dialog-inner">
+      <div class="drawer-top">
+        <h2 id="quote-title">Seu pedido de orçamento</h2>
+        <form method="dialog"><button class="icon-button" type="submit" aria-label="Fechar orçamento"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
+      </div>
+      <p>Copie a mensagem e envie pelo perfil da 3L’s no Instagram.</p>
+      <textarea id="quote-preview" readonly aria-label="Mensagem para copiar" rows="8"></textarea>
+      <div class="quote-actions">
+        <button class="button button-primary" id="copy-quote" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg> Copiar mensagem</button>
+        <a class="button button-outline" href="https://www.instagram.com/3lspersonalizado/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg> Abrir Instagram</a>
+      </div>
+      <p class="copy-status" id="copy-status" role="status"></p>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-main">
+        <a class="brand" href="#inicio"><img src="assets/logoclaro.jpg" width="46" height="46" alt=""><span>3L’s Impressão 3D</span></a>
+        <nav aria-label="Links do rodapé">
+          <a href="#tecnologias">Tecnologias</a>
+          <a href="#portfolio">Portfólio</a>
+          <a href="#materiais">Materiais</a>
+          <a href="#contato">Contato</a>
+        </nav>
+        <a class="footer-social" href="https://www.instagram.com/3lspersonalizado/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg> Instagram</a>
+      </div>
+      <p class="copyright">© <span id="year">2026</span> 3L’s Impressão 3D. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "3ls-impressao-3d",
+  "private": true,
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs"
+  }
+}
