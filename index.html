@@ -61,8 +61,7 @@
           <div class="hero-visual">
             <div class="hero-media" aria-hidden="true">
               <div class="hero-poster"></div>
-              <canvas class="hero-canvas" width="360" height="640" data-frames="300"></canvas>
-              <video class="hero-mobile-video" data-src="assets/video_1.mp4" autoplay loop muted playsinline preload="none" disablepictureinpicture></video>
+              <video class="hero-video" src="assets/video_1.mp4" autoplay loop muted playsinline disablepictureinpicture></video>
             </div>
           </div>
           <ul class="hero-benefits" aria-label="Diferenciais">
@@ -108,47 +107,53 @@
             <p class="eyebrow">Portfólio</p>
             <h2 id="portfolio-title">Veja o que pode ganhar forma.</h2>
           </div>
-          <p>Exemplos ilustrativos de impressão 3D, de maquetes e componentes mecânicos a peças decorativas.</p>
+          <p>Peças funcionais e decorativas produzidas em impressão 3D.</p>
         </div>
         <div class="filters" role="group" aria-label="Filtrar por categoria">
           <button type="button" aria-pressed="true" data-filter="todos">Todos</button>
-          <button type="button" aria-pressed="false" data-filter="prototipagem">Prototipagem</button>
           <button type="button" aria-pressed="false" data-filter="funcionais">Peças Funcionais</button>
           <button type="button" aria-pressed="false" data-filter="decorativos">Decorativos</button>
         </div>
         <p class="visually-hidden" id="gallery-status" role="status"></p>
         <div class="gallery">
-          <!-- As imagens de demonstração são recortes de layout.jpeg. Cada projeto pode receber uma imagem própria. -->
-          <figure class="project project-sculpture" data-category="decorativos">
-            <div class="project-image" aria-hidden="true"></div>
-            <figcaption>
-              <span>Decorativos</span>
-              <h3>Escultura orgânica</h3>
-              <p>Volume espiralado em acabamento cobre</p>
-            </figcaption>
-          </figure>
-          <figure class="project project-model" data-category="prototipagem">
-            <div class="project-image" aria-hidden="true"></div>
-            <figcaption>
-              <span>Prototipagem</span>
-              <h3>Maquete estrutural</h3>
-              <p>Estudo de geometria e proporção</p>
-            </figcaption>
-          </figure>
-          <figure class="project project-gear" data-category="funcionais">
-            <div class="project-image" aria-hidden="true"></div>
+          <figure class="project project-portrait project-capsules" data-category="funcionais">
+            <div class="project-visual">
+              <img class="project-image" src="assets/portfolio/porta-capsulas.png" width="457" height="823" loading="lazy" decoding="async" alt="Suporte rosa com cápsulas de café azuis">
+            </div>
             <figcaption>
               <span>Peças Funcionais</span>
-              <h3>Engrenagem</h3>
-              <p>Geometria mecânica e encaixe</p>
+              <h3>Porta-cápsulas de café</h3>
+              <p>Organizador vertical para cápsulas Dolce Gusto</p>
             </figcaption>
           </figure>
-          <figure class="project project-vase" data-category="decorativos">
-            <div class="project-image" aria-hidden="true"></div>
+          <figure class="project project-nativity" data-category="decorativos">
+            <div class="project-visual">
+              <img class="project-image" src="assets/portfolio/presepio-natalino.png" width="825" height="367" loading="lazy" decoding="async" alt="Figuras do presépio enfileiradas com animais ao lado">
+            </div>
             <figcaption>
               <span>Decorativos</span>
-              <h3>Vaso vazado</h3>
-              <p>Superfície com padrão orgânico</p>
+              <h3>Presépio natalino</h3>
+              <p>Conjunto de miniaturas coloridas para decoração de Natal</p>
+            </figcaption>
+          </figure>
+          <figure class="project project-portrait" data-category="funcionais">
+            <div class="project-visual">
+              <img class="project-image" src="assets/portfolio/caneca-porta-lata.png" width="454" height="781" loading="lazy" decoding="async" alt="Caneca azul com alça envolvendo uma lata de energético">
+            </div>
+            <figcaption>
+              <span>Peças Funcionais</span>
+              <h3>Caneca porta-lata</h3>
+              <p>Suporte com alça para lata de energético</p>
+            </figcaption>
+          </figure>
+          <figure class="project project-house" data-category="decorativos">
+            <div class="project-visual">
+              <img class="project-image" src="assets/portfolio/casinha-de-natal.png" width="785" height="624" loading="lazy" decoding="async" alt="Casinha natalina montada ao lado das peças do kit">
+            </div>
+            <figcaption>
+              <span>Decorativos</span>
+              <h3>Casinha de Natal de montar</h3>
+              <p>Kit de encaixe com pinheiros e enfeites</p>
             </figcaption>
           </figure>
         </div>

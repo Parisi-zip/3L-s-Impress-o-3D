@@ -10,6 +10,10 @@ const files = new Map([
   ["/assets/layout.jpeg", "assets/layout.jpeg"],
   ["/assets/logoclaro.jpg", "assets/logoclaro.jpg"],
   ["/assets/video_1.mp4", "assets/video_1.mp4"],
+  ["/assets/portfolio/porta-capsulas.png", "assets/portfolio/porta-capsulas.png"],
+  ["/assets/portfolio/presepio-natalino.png", "assets/portfolio/presepio-natalino.png"],
+  ["/assets/portfolio/caneca-porta-lata.png", "assets/portfolio/caneca-porta-lata.png"],
+  ["/assets/portfolio/casinha-de-natal.png", "assets/portfolio/casinha-de-natal.png"],
 ]);
 
 const contentTypes = {
@@ -18,6 +22,7 @@ const contentTypes = {
   js: "text/javascript; charset=utf-8",
   jpeg: "image/jpeg",
   jpg: "image/jpeg",
+  png: "image/png",
   mp4: "video/mp4",
   webp: "image/webp",
 };

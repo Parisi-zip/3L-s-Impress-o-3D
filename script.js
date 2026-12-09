@@ -293,171 +293,14 @@ function setupQuoteForm() {
   form.querySelector('button[type="submit"]').disabled = false;
 }
 
-function setupHeroScrub(ScrollTrigger) {
-  const hero = document.querySelector(".hero");
-  const stage = hero.querySelector(".hero-stage");
-  const canvas = hero.querySelector(".hero-canvas");
-  const media = canvas.closest(".hero-media");
-  const header = document.querySelector(".site-header");
-  const context = canvas.getContext("2d", { alpha: false });
-  if (!context) return () => {};
-
-  const controller = new AbortController();
-  const cache = new Map();
-  const loading = new Set();
-  const failed = new Set();
-  const lastFrame = Number(canvas.dataset.frames) - 1;
-  let stageHeight = 0;
-  let target = 0;
-  let position = 0;
-  let lastDrawn = -1;
-  let raf = 0;
-
-  function measureStage() {
-    const height = stage.offsetHeight;
-    if (height === stageHeight) return false;
-    stageHeight = height;
-    hero.style.setProperty("--hero-stage-height", height + "px");
-    return true;
-  }
-
-  function scheduleDraw() {
-    if (!raf && !controller.signal.aborted) raf = requestAnimationFrame(draw);
-  }
-
-  function draw() {
-    raf = 0;
-    const distance = target - position;
-    position = Math.abs(distance) < 0.05 ? target : position + distance * 0.16;
-    const frame = Math.round(position);
-    const image = cache.get(frame);
-    if (image && frame !== lastDrawn) {
-      context.drawImage(image, 0, 0, canvas.width, canvas.height);
-      if (lastDrawn === -1) media.classList.add("has-frame");
-      lastDrawn = frame;
-    }
-    preload(frame);
-    if (position !== target) scheduleDraw();
-  }
-
-  function preload(frame) {
-    const direction = target < position ? -1 : 1;
-    const candidates = [frame];
-    for (let offset = 1; offset <= 8; offset += 1) candidates.push(frame + offset * direction);
-    for (let offset = 1; offset <= 3; offset += 1) candidates.push(frame - offset * direction);
-
-    for (const index of candidates) {
-      if (loading.size >= 4) break;
-      if (index < 0 || index > lastFrame || cache.has(index) || loading.has(index) || failed.has(index)) continue;
-      loadFrame(index);
-    }
-  }
-
-  async function loadFrame(index) {
-    loading.add(index);
-    let url;
-    try {
-      const name = String(index + 1).padStart(4, "0");
-      const response = await fetch("assets/frames/frame_" + name + ".webp", { signal: controller.signal });
-      if (!response.ok) throw new Error("Frame " + name);
-      url = URL.createObjectURL(await response.blob());
-      const image = new Image();
-      image.src = url;
-      await image.decode();
-      let drawable = image;
-      if (typeof createImageBitmap === "function") {
-        drawable = await createImageBitmap(image).catch(() => image);
-      }
-
-      if (controller.signal.aborted) {
-        drawable.close?.();
-        return;
-      }
-
-      cache.set(index, drawable);
-      if (cache.size > 24) {
-        const center = Math.round(position);
-        const farthest = [...cache.keys()].reduce((a, b) =>
-          Math.abs(a - center) >= Math.abs(b - center) ? a : b);
-        cache.get(farthest).close?.();
-        cache.delete(farthest);
-      }
-    } catch {
-      failed.add(index);
-      if (index === 0 && !controller.signal.aborted) {
-        cleanup();
-        ScrollTrigger.refresh(true);
-      }
-    } finally {
-      if (url) URL.revokeObjectURL(url);
-      loading.delete(index);
-      scheduleDraw();
-    }
-  }
-
-  function update({ progress }) {
-    target = progress * lastFrame;
-    scheduleDraw();
-  }
-
-  hero.classList.add("is-scrubbable");
-  measureStage();
-  const trigger = ScrollTrigger.create({
-    trigger: hero,
-    start: () => hero.offsetTop - header.offsetHeight,
-    end: () => hero.offsetTop + hero.offsetHeight - document.documentElement.clientHeight,
-    onUpdate: update,
-    onRefresh: update,
-  });
-  const observer = new ResizeObserver(() => {
-    if (measureStage()) ScrollTrigger.refresh(true);
-  });
-  observer.observe(stage);
-  loadFrame(0);
-  update(trigger);
-
-  function cleanup() {
-    controller.abort();
-    cancelAnimationFrame(raf);
-    observer.disconnect();
-    trigger.kill();
-    cache.forEach(image => image.close?.());
-    cache.clear();
-    context.clearRect(0, 0, canvas.width, canvas.height);
-    hero.classList.remove("is-scrubbable");
-    hero.style.removeProperty("--hero-stage-height");
-    media.classList.remove("has-frame");
-  }
-
-  return cleanup;
-}
-
-function setupMobileHeroVideo() {
-  const video = document.querySelector(".hero-mobile-video");
+function setupHeroVideo() {
+  const video = document.querySelector(".hero-video");
   const media = video.closest(".hero-media");
-  const mobileMotion = window.matchMedia("(max-width: 767px) and (prefers-reduced-motion: no-preference)");
+  const showVideo = () => media.classList.add("has-video");
 
-  video.addEventListener("playing", () => {
-    if (mobileMotion.matches && !video.paused) media.classList.add("has-mobile-video");
-  });
-  video.addEventListener("error", () => media.classList.remove("has-mobile-video"));
-
-  function syncPlayback() {
-    if (mobileMotion.matches) {
-      video.muted = true;
-      video.src = video.dataset.src;
-      return;
-    }
-
-    media.classList.remove("has-mobile-video");
-    if (!video.hasAttribute("src")) return;
-    video.pause();
-    video.removeAttribute("src");
-    video.load();
-  }
-
-  mobileMotion.addEventListener("change", syncPlayback);
-  syncPlayback();
+  video.addEventListener("playing", showVideo, { once: true });
+  video.addEventListener("error", () => media.classList.remove("has-video"));
+  if (!video.paused && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) showVideo();
 }
 
 function setupMotion() {
@@ -466,7 +309,6 @@ function setupMotion() {
   gsap.registerPlugin(ScrollTrigger);
 
   const motion = gsap.matchMedia();
-  motion.add("(width > 767px) and (prefers-reduced-motion: no-preference)", () => setupHeroScrub(ScrollTrigger));
   motion.add("(prefers-reduced-motion: no-preference)", context => {
     const listeners = new AbortController();
     const options = { signal: listeners.signal };
@@ -565,6 +407,6 @@ setupNavigation();
 setupGallery();
 setupMaterials();
 setupQuoteForm();
-setupMobileHeroVideo();
+setupHeroVideo();
 setupMotion();
 document.querySelector("#year").textContent = new Date().getFullYear();
